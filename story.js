@@ -33,6 +33,7 @@ igor emotion=relieved file=assets/characters/igor_relieved.webp
 igor emotion=anxious file=assets/characters/igor_anxious.webp
 val file=assets/characters/p7.webp name="Валдис Крофт" color=#CAD9FF
 val emotion=concerned file=assets/characters/val_concerned.webp
+val emotion=grateful file=assets/characters/val_grateful.webp
 
 [audio]
 wind file=assets/audio/harbor.mp3 volume=0.75
@@ -603,7 +604,7 @@ end
 scene sc20_CalmResponse
 hide all
 bg deck scale=1.32 focusx=0.4 focusy=0.32
-show val concerned scale=1 focusx=0.44 focusy=0.5
+show val grateful scale=1 focusx=0.44 focusy=0.5
 val: "Вижу. Спасибо. Слушай, в каньоне у меня вчера дважды пропадал сигнал. Ваш штурман был прав."
 show anna scale=1.18 focusx=0.44 focusy=0.414
 anna: "Слышал, Итан? Жаль, что у меня нет этого на бумаге."
@@ -955,7 +956,7 @@ scene sc24_EndingCalculation
 hide all
 bg race scale=1.48 focusx=0.65 focusy=0.41
 if rescue == 1
-show val scale=1.38 focusx=0.44 focusy=0.318
+show val grateful scale=1.38 focusx=0.44 focusy=0.318
 val: "«Буревестник», я снова на рельсе. С меня четыре булки. Но ленту просто так не отдам!"
 else
 "Диспетчер сообщает, что Крофт на запасной лыже вернулся в гонку. За спиной опять свистят две турбины."
@@ -1050,7 +1051,7 @@ else
 "Анна разворачивает бумажный самолётик. На внутренней стороне крыла — три наши подписи с заявки. Она сохранила их на случай, если я снова засомневаюсь."
 end
 if rescue == 1
-show val concerned scale=1.1 focusx=0.44 focusy=0.452
+show val grateful scale=1.1 focusx=0.44 focusy=0.452
 val: "У вас тут свободно? Я принёс булки. И, пока никто не слышит… Анна, прости меня за тот отчёт."
 else
 show igor relieved scale=1 focusx=0.5 focusy=0.5
