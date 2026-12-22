@@ -58,6 +58,8 @@ boost = 0
 roll = 0
 chance = 0
 marks = 0
+evidence = 0
+practice = 0
 
 [scene]
 
@@ -124,6 +126,8 @@ choice "Попросить Анну вести нас"
  set teamTrust = teamTrust + 6
  set reputation = reputation + 2
  goto sc04_RallyTeam
+choice "Сверить оригинал с книгой регистрации"
+ goto auditDesk
 end
 
 # Под килем
@@ -142,6 +146,138 @@ choice "Перенести щиток внутрь"
 choice "Обсудить места за завтраком"
  set gliderSpeed = gliderSpeed + 3
  set teamTrust = teamTrust + 2
+ goto sc05_PragmaticApproach
+choice "Провести пробу в кабине до вылета"
+ goto cabinTrial
+end
+
+# Номер на полях
+scene auditDesk
+hide all
+bg archive scale=1.2 focusx=0.36 focusy=0.55
+"На столе регистратуры лежит журнал с номерами приложений. Анна листает обратно до вчерашнего вечера."
+show anna serious scale=1.12 focusx=0.44 focusy=0.45
+anna: "Смотри. Номер листа тот же, что на моей карте. А вот подпись о получении другая."
+show ethan neutral scale=1.14 focusx=0.54 focusy=0.43
+ethan: "Значит, спорить надо не с Крофтом, а с тем, кто заменил приложение."
+menu numbered=false title="Как подтвердить расхождение?"
+choice "Сверить печать на старом экземпляре"
+ goto auditSeal
+choice "Попросить журнал выдачи карт"
+ goto auditRegister
+end
+
+# Две печати
+scene auditSeal
+hide all
+bg archive scale=1.38 focusx=0.63 focusy=0.48
+"На старом экземпляре сохранилась выпуклая печать. На новом — только тёмный отпечаток, без рельефа."
+show anna serious scale=1.18 focusx=0.44 focusy=0.414
+anna: "Собственно, этого достаточно, чтобы судьи запросили оба листа. Но я не хочу, чтобы моё имя объявили в микрофон до проверки."
+menu numbered=false title="Как поступить с доказательством?"
+choice "Зарегистрировать расхождение от имени экипажа"
+ goto auditFiled
+choice "Сделать копию, не называя Анну"
+ goto auditDuplicate
+end
+
+# Подпись получателя
+scene auditRegister
+hide all
+bg archive scale=1.23 focusx=0.28 focusy=0.65
+"В журнале напротив даты стоит номер судейского катера. Кто именно забрал папку, не указано."
+show ethan work scale=1.1 focusx=0.54 focusy=0.45
+ethan: "Мы можем доказать, что лист заменили. А вот кто — пока нет."
+show anna serious scale=1 focusx=0.44 focusy=0.5
+anna: "И этого хватит. Не хочу делать из карты обвинительный приговор."
+menu numbered=false title="Что передать на старт?"
+choice "Передать судьям только проверенные данные"
+ goto auditFiled
+choice "Оставить копию для сравнения после гонки"
+ goto auditDuplicate
+end
+
+# Номер обращения
+scene auditFiled
+hide all
+bg archive scale=1.1 focusx=0.45 focusy=0.5
+set evidence = 1
+set reputation = reputation + 8
+set teamTrust = teamTrust + 2
+"Дежурный записывает наш номер борта и возвращает оригинал. На клочке бумаги появляется номер обращения."
+show anna joy scale=1.12 focusx=0.44 focusy=0.45
+anna: "Теперь они обязаны хотя бы открыть папку. Поехали, капитан."
+menu numbered=false title="Осталось мало времени"
+choice "Собрать экипаж и распределить ответственность"
+ goto sc04_RallyTeam
+choice "Сразу уточнить маршрут по второй линии"
+ goto sc05_PragmaticApproach
+end
+
+# Запасной лист
+scene auditDuplicate
+hide all
+bg archive scale=1.32 focusx=0.55 focusy=0.55
+set evidence = 2
+set teamTrust = teamTrust + 5
+"Анна вкладывает копию в задний карман планшета, а оригинал убирает под обложку."
+show anna scale=1.1 focusx=0.44 focusy=0.452
+anna: "Не для шантажа. Если по дороге увидим старую ветку, будет с чем сравнить."
+menu numbered=false title="Куда дальше?"
+choice "Пойти к Игорю и закрепить обязанности"
+ goto sc04_RallyTeam
+choice "Разобраться с почтовой веткой"
+ goto sc05_PragmaticApproach
+end
+
+# Проба без ветра
+scene cabinTrial
+hide all
+bg hangar scale=1.14 focusx=0.44 focusy=0.52
+"Поднимаю створку кабины, но отцеплять борт от стапелей не собираюсь. Игорь садится на место механика."
+show igor anxious scale=1.1 focusx=0.5 focusy=0.452
+igor: "Даже здесь, пока никуда не летим, от одного вида вниз ноги ватные."
+show ethan neutral scale=1.15 focusx=0.54 focusy=0.43
+ethan: "Значит, выбираешь, куда смотреть. Я сыграю диспетчера."
+menu numbered=false title="Как провести пробу?"
+choice "Закрыть обзор и отработать сигналы"
+ goto cabinSignals
+choice "Оставить узкую щель и спокойно подышать"
+ goto cabinWindow
+end
+
+# Один, два, три
+scene cabinSignals
+hide all
+bg hangar scale=1.36 focusx=0.6 focusy=0.43
+set practice = 1
+set teamTrust = teamTrust + 6
+"Игорь сдвигает матовую шторку и кладёт руки на пульт. Я стучу по стойке один, два, три раза."
+show igor relieved scale=1.06 focusx=0.5 focusy=0.47
+igor: "Держим, вверх, домой. Это я могу даже с закрытыми глазами."
+show ethan work scale=1.14 focusx=0.54 focusy=0.433
+ethan: "Только глаза всё-таки открой. А то я один тут капитан на ощупь."
+menu numbered=false title="Закончить репетицию"
+choice "Записать правило в общий протокол"
+ goto sc04_RallyTeam
+choice "Уточнить маршрут с Анной"
+ goto sc05_PragmaticApproach
+end
+
+# Полоска неба
+scene cabinWindow
+hide all
+bg hangar scale=1.2 focusx=0.34 focusy=0.6
+set practice = 2
+set teamTrust = teamTrust + 4
+set gliderSpeed = gliderSpeed + 2
+"Игорь сам оставляет шторку приоткрытой. Сквозь щель виден только край окна и кусок неподвижной стены."
+show igor relieved scale=1 focusx=0.5 focusy=0.5
+igor: "Так я хотя бы понимаю, где горизонт. Дай сюда отвёртку, закреплю шторку."
+menu numbered=false title="Следующий шаг"
+choice "Утвердить правила экипажа"
+ goto sc04_RallyTeam
+choice "Проверить карту и не терять время"
  goto sc05_PragmaticApproach
 end
 
@@ -589,6 +725,11 @@ val: "Росс, у вас на хвосте ценник. Покупатель �
 show ethan neutral scale=1 focusx=0.54 focusy=0.5
 ethan: "А у тебя на правой лыже лёд."
 "Улыбка Крофта гаснет. Он смотрит налево. По правому борту у него слепая зона."
+if evidence == 1
+"На судейском пульте мигает номер нашего обращения. Дежурный поднял обе карты."
+elif evidence == 2
+"Анна придерживает планшет с копией карты. Мы не стали объявлять обвинение без проверки."
+end
 menu numbered=false title="Микрофон открыт"
 choice "Подсказать, где сбить лёд"
  set teamTrust = teamTrust + 3
@@ -692,6 +833,11 @@ hide all
 bg race scale=1.48 focusx=0.65 focusy=0.41
 show igor relieved scale=1 focusx=0.5 focusy=0.5
 igor: "Смотри, облака совсем рядом. Как будто снег на подоконнике. Я, кажется, впервые смотрю вниз."
+if practice == 1
+"Игорь приподнимает шторку на секунду, затем снова переводит взгляд на приборы. Два коротких стука по стойке."
+elif practice == 2
+"Щель в шторке он расширил сам. Теперь за её краем видна не глубина, а линия горизонта."
+end
 show anna scale=1.18 focusx=0.44 focusy=0.414
 anna: "Впереди развилка. Там висит почтовый семафор."
 menu numbered=false title="Выход из ложбины"
@@ -1082,6 +1228,8 @@ set boost = 0
 set roll = 0
 set chance = 0
 set marks = 0
+set evidence = 0
+set practice = 0
 menu numbered=false title="Повторить полёт?"
 choice "Новая история"
  goto sc01_Prologue
