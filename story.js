@@ -26,6 +26,7 @@ ethan emotion=neutral file=assets/characters/p2.webp
 ethan emotion=work file=assets/characters/p3.webp
 ethan emotion=joy file=assets/characters/p4.webp
 anna file=assets/characters/p5.webp name="Анна Линд" color=#FFE0AE
+anna emotion=serious file=assets/characters/anna_serious.webp
 igor file=assets/characters/p6.webp name="Игорь Вайс" color=#83F5E7
 val file=assets/characters/p7.webp name="Валдис Крофт" color=#CAD9FF
 
@@ -103,11 +104,11 @@ end
 scene sc02_BridgeMeeting
 hide all
 bg archive scale=1.32 focusx=0.4 focusy=0.32
-show anna scale=1 focusx=0.44 focusy=0.5
+show anna serious scale=1 focusx=0.44 focusy=0.5
 anna: "Смотри на эту карту. Вчера у Крофта под килем было две магнитных рельсы. Сегодня в отчёте одна."
 show ethan neutral scale=1.18 focusx=0.54 focusy=0.414
 ethan: "Знаменитая столичная экономия чернил?"
-show anna scale=1.38 focusx=0.44 focusy=0.318
+show anna serious scale=1.38 focusx=0.44 focusy=0.318
 anna: "Они просили стереть вторую. Я отказалась. Так у тебя появился штурман без команды."
 menu numbered=false title="Что делать с картой?"
 choice "Отнести оригинал судьям"
@@ -164,7 +165,7 @@ scene sc05_PragmaticApproach
 hide all
 bg archive scale=1.2 focusx=0.27 focusy=0.68
 "Буфет уже разобрали. Сидим в читальном зале, делим последнюю булку. На салфетке Анна рисует поперечный срез каньона."
-show anna scale=1.1 focusx=0.44 focusy=0.452
+show anna serious scale=1.1 focusx=0.44 focusy=0.452
 anna: "Вторая линия — старая почтовая ветка. На ней можно обойти затор. Нужен позывной."
 show igor scale=1 focusx=0.5 focusy=0.5
 igor: "Могу поискать в каталоге. Или прогреть кристалл. Рук у меня пока две."
@@ -483,7 +484,7 @@ elif mask == 7
 show ethan joy scale=1.14 focusx=0.54 focusy=0.433
 ethan: "Три зелёных лампы. Я даже сфотографировал. Отец никогда не поверит."
 else
-show anna scale=1.38 focusx=0.44 focusy=0.318
+show anna serious scale=1.38 focusx=0.44 focusy=0.318
 anna: "Остальные узлы летят как есть. Ветер с востока, окно на старт — девяносто секунд."
 end
 hide all
@@ -599,7 +600,7 @@ hide all
 bg race
 music chase loop
 "Трос уходит из-под ног. Два удара сердца мы висим неподвижно, а потом весь архипелаг Целестия рвётся вверх."
-show anna scale=1.38 focusx=0.44 focusy=0.318
+show anna serious scale=1.38 focusx=0.44 focusy=0.318
 anna: "До первой арки восемь секунд. Выше облаков боковой ветер. Под ними нас потянет в ложбину."
 if boost == 1
 show igor scale=1.1 focusx=0.5 focusy=0.452
@@ -663,7 +664,7 @@ scene junction
 hide all
 bg race scale=1.32 focusx=0.4 focusy=0.32
 if rescue == 1
-show anna scale=1.18 focusx=0.44 focusy=0.414
+show anna serious scale=1.18 focusx=0.44 focusy=0.414
 anna: "Мы опять у семафора. Теперь за нами чисто. До закрытия каньона один проход!"
 elif radio == 1
 show igor scale=1.38 focusx=0.5 focusy=0.318
@@ -740,7 +741,7 @@ set chart = 1
 show val scale=1.1 focusx=0.44 focusy=0.452
 val: "Росс, это ты? Лови частоту аварийной почтовой ветки. Ты её всем передашь, я знаю."
 else
-show anna scale=1 focusx=0.44 focusy=0.5
+show anna serious scale=1 focusx=0.44 focusy=0.5
 anna: "Диспетчер требует подтверждение от капитана академии. Доступ к его данным закрыт."
 end
 menu numbered=false title="Крофт теряет высоту"
@@ -759,7 +760,7 @@ bg race
 set rescue = 1
 set radio = 1
 set reputation = reputation + 12
-show anna scale=1.5 focusx=0.44 focusy=0.26
+show anna serious scale=1.5 focusx=0.44 focusy=0.26
 anna: "У нас один буксир и два крюка. Возьмёшь за левый — потеряем скорость. Правый прямо над обрывом."
 show igor scale=1 focusx=0.5 focusy=0.5
 igor: "Я выйду. Только говорите со мной. Что угодно. Как там наша булка?"
@@ -838,7 +839,7 @@ if doneSteering == 1
 set reputation = reputation + 1
 "Судейский пост принял сигнал с нашего стенда. За проверку рулей начислили балл экипажу."
 end
-show anna scale=1.1 focusx=0.44 focusy=0.452
+show anna serious scale=1.1 focusx=0.44 focusy=0.452
 anna: "Впереди каменные рифы. Золотые створы безопасны. Перестраивайся заранее, можно проскочить четыре из пяти."
 set chance = gliderSpeed + teamTrust - 25 + doneSteering * 5
 if chance > 95
