@@ -28,7 +28,9 @@ ethan emotion=joy file=assets/characters/p4.webp
 anna file=assets/characters/p5.webp name="Анна Линд" color=#FFE0AE
 anna emotion=serious file=assets/characters/anna_serious.webp
 igor file=assets/characters/p6.webp name="Игорь Вайс" color=#83F5E7
+igor emotion=relieved file=assets/characters/igor_relieved.webp
 val file=assets/characters/p7.webp name="Валдис Крофт" color=#CAD9FF
+val emotion=concerned file=assets/characters/val_concerned.webp
 
 [audio]
 wind file=assets/audio/harbor.mp3 volume=0.75
@@ -170,7 +172,7 @@ bg archive scale=1.2 focusx=0.27 focusy=0.68
 "Буфет уже разобрали. Сидим в читальном зале, делим последнюю булку. На салфетке Анна рисует поперечный срез каньона."
 show anna serious scale=1.1 focusx=0.44 focusy=0.452
 anna: "Вторая линия — старая почтовая ветка. На ней можно обойти затор. Нужен позывной."
-show igor scale=1 focusx=0.5 focusy=0.5
+show igor relieved scale=1 focusx=0.5 focusy=0.5
 igor: "Могу поискать в каталоге. Или прогреть кристалл. Рук у меня пока две."
 menu numbered=false title="Поручение Искре"
 choice "Найти позывной почтовой ветки"
@@ -292,7 +294,7 @@ if chart == 1
 show anna scale=1.38 focusx=0.44 focusy=0.318
 anna: "Билет реагирует на тепло! На обороте проступило расписание. Почтовый поезд проходит ровно за минуту до нас."
 else
-show igor scale=1.1 focusx=0.5 focusy=0.452
+show igor relieved scale=1.1 focusx=0.5 focusy=0.452
 igor: "Из старого атласа выпал билет до станции «Маяк». Точка, точка, тире. По этому коду можно открыть почтовую ветку!"
 set chart = 1
 end
@@ -352,7 +354,7 @@ scene sc09_EngineCrystal
 hide all
 bg hangar scale=1.48 focusx=0.65 focusy=0.41
 "Игорь подставляет под кристалл блюдце. На дне среди пыли блестит крохотная стальная пломба с номером 047."
-show igor scale=1.18 focusx=0.5 focusy=0.414
+show igor relieved scale=1.18 focusx=0.5 focusy=0.414
 igor: "Из нашего колокола! Так вот куда он дел свой третий удар."
 set doneEngine = 1
 set mask = doneEngine + doneSteering * 2 + doneAero * 4
@@ -599,7 +601,7 @@ end
 scene sc20_CalmResponse
 hide all
 bg deck scale=1.32 focusx=0.4 focusy=0.32
-show val scale=1 focusx=0.44 focusy=0.5
+show val concerned scale=1 focusx=0.44 focusy=0.5
 val: "Вижу. Спасибо. Слушай, в каньоне у меня вчера дважды пропадал сигнал. Ваш штурман был прав."
 show anna scale=1.18 focusx=0.44 focusy=0.414
 anna: "Слышал, Итан? Жаль, что у меня нет этого на бумаге."
@@ -685,7 +687,7 @@ end
 scene sc22_GlideStart
 hide all
 bg race scale=1.48 focusx=0.65 focusy=0.41
-show igor scale=1 focusx=0.5 focusy=0.5
+show igor relieved scale=1 focusx=0.5 focusy=0.5
 igor: "Смотри, облака совсем рядом. Как будто снег на подоконнике. Я, кажется, впервые смотрю вниз."
 show anna scale=1.18 focusx=0.44 focusy=0.414
 anna: "Впереди развилка. Там висит почтовый семафор."
@@ -779,11 +781,11 @@ scene signal
 hide all
 bg race scale=1.1 focusx=0.55 focusy=0.55
 set radio = 1
-show val scale=1.5 focusx=0.44 focusy=0.26
+show val concerned scale=1.5 focusx=0.44 focusy=0.26
 val: "…вижу два пути… правую лыжу заклинило… Кто слышит, отзовитесь!"
 if reputation >= 20
 set chart = 1
-show val scale=1.1 focusx=0.44 focusy=0.452
+show val concerned scale=1.1 focusx=0.44 focusy=0.452
 val: "Росс, это ты? Лови частоту аварийной почтовой ветки. Ты её всем передашь, я знаю."
 else
 show anna serious scale=1 focusx=0.44 focusy=0.5
@@ -997,7 +999,7 @@ else
 "Створы у финиша вдруг захлопываются. Мы втроём уводим «Буревестник» на ребро и проскальзываем между ними."
 end
 "Ленту забирает Крофт. Мы пересекаем черту третьими, крыло к крылу с судейским катером. И тут судьи просят повторить наш вираж."
-show igor scale=1 focusx=0.5 focusy=0.5
+show igor relieved scale=1 focusx=0.5 focusy=0.5
 igor: "Да мы бы рады. Только у меня колени ещё на предыдущем остались."
 show anna scale=1.18 focusx=0.44 focusy=0.414
 anna: "Они посмотрели запись. Три человека на одном управлении. Нам дают специальный грант на модернизацию!"
@@ -1022,7 +1024,7 @@ show igor scale=1.18 focusx=0.5 focusy=0.414
 igor: "Переводят в учебный резерв. Все остаются на курсе. А наш ангар теперь на земле. Знаете, у земли есть свои плюсы."
 show ethan neutral scale=1.38 focusx=0.54 focusy=0.318
 ethan: "И какие?"
-show igor scale=1.1 focusx=0.5 focusy=0.452
+show igor relieved scale=1.1 focusx=0.5 focusy=0.452
 igor: "Под ней нет ещё двух километров воздуха."
 hide all
 bg deck
@@ -1046,10 +1048,10 @@ else
 "Анна разворачивает бумажный самолётик. На внутренней стороне крыла — три наши подписи с заявки. Она сохранила их на случай, если я снова засомневаюсь."
 end
 if rescue == 1
-show val scale=1.1 focusx=0.44 focusy=0.452
+show val concerned scale=1.1 focusx=0.44 focusy=0.452
 val: "У вас тут свободно? Я принёс булки. И, пока никто не слышит… Анна, прости меня за тот отчёт."
 else
-show igor scale=1 focusx=0.5 focusy=0.5
+show igor relieved scale=1 focusx=0.5 focusy=0.5
 igor: "Капитан, завтра опять в половине четвёртого?"
 show ethan neutral scale=1.18 focusx=0.54 focusy=0.414
 ethan: "В половине четвёртого дня. С этого семестра мы ещё и спим."
