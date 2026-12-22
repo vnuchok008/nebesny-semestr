@@ -22,11 +22,12 @@
 .novel-window:has(#bgLayer[src*="cover.webp"]) .choiceBtn:first-child{background:linear-gradient(110deg,#ffe4a8,#f4b863);color:#152637;font-weight:bold}
 .novel-window:has(#bgLayer[src*="cover.webp"]) .choiceBtn:first-child:hover{filter:brightness(1.09)}
 
-/* При появлении портрета фокус переходит с декораций на героя. */
+/* Чёткие исходные фоны; лёгкое отделение персонажей за счёт света. */
+:root{--blurStrength:0px;--blurOpacity:0;--dialogBackdropBlur:0px;--menuBackdropBlur:0px}
+.blur-bg-layer{background:#101820}
 #bgLayer,.visual-bg-crossfade{transition:filter .28s ease,opacity var(--visualTransitionMs,150ms) ease}
-.novel-window:has(.char-frame:not(.hidden) .char:not(.hidden)) :is(#bgLayer,.visual-bg-crossfade){filter:blur(clamp(3px,.64vh,8px)) brightness(.69) saturate(.75);scale:1.04}
-.novel-window:has(.char-frame:not(.hidden) .char[style*="height"]):has(#bgLayer[src*="lab"]) #bgLayer{filter:blur(.8vh) brightness(.66) saturate(.72)}
-#charLayer{filter:drop-shadow(0 0 2px #ffc780ab) drop-shadow(0 8px 14px #0614269e)}
+.novel-window:has(.char-frame:not(.hidden) .char:not(.hidden)) :is(#bgLayer,.visual-bg-crossfade){filter:brightness(.91) saturate(.95)}
+#charLayer{filter:drop-shadow(0 5px 10px #06142665)}
 .novel-window:has(#bgLayer[src*="cover.webp"]) .choiceTitle{font-size:clamp(25px,4.2vh,58px)}
 .hint{color:#f4cd90}
 </style>
