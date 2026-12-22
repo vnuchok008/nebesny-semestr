@@ -27,8 +27,10 @@ ethan emotion=work file=assets/characters/p3.webp
 ethan emotion=joy file=assets/characters/p4.webp
 anna file=assets/characters/p5.webp name="Анна Линд" color=#FFE0AE
 anna emotion=serious file=assets/characters/anna_serious.webp
+anna emotion=joy file=assets/characters/anna_joy.webp
 igor file=assets/characters/p6.webp name="Игорь Вайс" color=#83F5E7
 igor emotion=relieved file=assets/characters/igor_relieved.webp
+igor emotion=anxious file=assets/characters/igor_anxious.webp
 val file=assets/characters/p7.webp name="Валдис Крофт" color=#CAD9FF
 val emotion=concerned file=assets/characters/val_concerned.webp
 
@@ -128,7 +130,7 @@ scene sc03_SoloInspection
 hide all
 bg hangar scale=1.1 focusx=0.55 focusy=0.55
 "Из-под крыла торчали два ботинка. На левом мелом было написано «лево»."
-show igor scale=1.18 focusx=0.5 focusy=0.414
+show igor anxious scale=1.18 focusx=0.5 focusy=0.414
 igor: "Это на случай, если я выгляну за борт и забуду. Итан, я серьёзно. Когда вижу внизу облака, пальцы немеют."
 show ethan work scale=1.38 focusx=0.54 focusy=0.318
 ethan: "А если сделать так, чтобы ты видел только приборы?"
@@ -147,7 +149,7 @@ scene sc04_RallyTeam
 hide all
 bg hangar
 "На заявке одно поле для подписи. Я делю его карандашом на три."
-show igor scale=1.38 focusx=0.5 focusy=0.318
+show igor anxious scale=1.38 focusx=0.5 focusy=0.318
 igor: "Погоди. То есть если скажу «сброс», ты сбросишь тягу? Даже у самой ленты?"
 show ethan neutral scale=1.1 focusx=0.54 focusy=0.452
 ethan: "Даже если ректор будет держать её зубами."
@@ -291,7 +293,7 @@ scene lastMap
 hide all
 bg archive scale=1.1 focusx=0.55 focusy=0.55
 if chart == 1
-show anna scale=1.38 focusx=0.44 focusy=0.318
+show anna joy scale=1.38 focusx=0.44 focusy=0.318
 anna: "Билет реагирует на тепло! На обороте проступило расписание. Почтовый поезд проходит ровно за минуту до нас."
 else
 show igor relieved scale=1.1 focusx=0.5 focusy=0.452
@@ -510,7 +512,7 @@ scene sc16_CheckPreparedness
 hide all
 bg deck scale=1.1 focusx=0.55 focusy=0.55
 if mask == 0
-show igor scale=1 focusx=0.5 focusy=0.5
+show igor anxious scale=1 focusx=0.5 focusy=0.5
 igor: "Мы даже кожух не открывали. Надеюсь, прошлогодние настройки ещё годятся."
 elif mask == 7
 show ethan joy scale=1.14 focusx=0.54 focusy=0.433
@@ -642,7 +644,7 @@ music chase loop
 show anna serious scale=1.38 focusx=0.44 focusy=0.318
 anna: "До первой арки восемь секунд. Выше облаков боковой ветер. Под ними нас потянет в ложбину."
 if boost == 1
-show igor scale=1.1 focusx=0.5 focusy=0.452
+show igor anxious scale=1.1 focusx=0.5 focusy=0.452
 igor: "На форсаже открою клапан. Итан, не забудь про красную черту!"
 end
 menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
@@ -714,7 +716,7 @@ if rescue == 1
 show anna serious scale=1.18 focusx=0.44 focusy=0.414
 anna: "Мы опять у семафора. Теперь за нами чисто. До закрытия каньона один проход!"
 elif radio == 1
-show igor scale=1.38 focusx=0.5 focusy=0.318
+show igor anxious scale=1.38 focusx=0.5 focusy=0.318
 igor: "Сигнал повторяется. Кто-то стучит по трубе. Два удара, пауза. Два удара."
 else
 bg race scale=1.36 focusx=0.74 focusy=0.28
@@ -809,7 +811,7 @@ set radio = 1
 set reputation = reputation + 12
 show anna serious scale=1.5 focusx=0.44 focusy=0.26
 anna: "У нас один буксир и два крюка. Возьмёшь за левый — потеряем скорость. Правый прямо над обрывом."
-show igor scale=1 focusx=0.5 focusy=0.5
+show igor anxious scale=1 focusx=0.5 focusy=0.5
 igor: "Я выйду. Только говорите со мной. Что угодно. Как там наша булка?"
 show ethan neutral scale=1.18 focusx=0.54 focusy=0.414
 ethan: "Половина у меня в кармане. После финиша разделим на четверых."
@@ -914,7 +916,7 @@ hide all
 bg race
 show ethan joy scale=1.14 focusx=0.54 focusy=0.433
 ethan: "На выходе ни царапины! Стоп. А куда делась наша тень?"
-show anna scale=1.18 focusx=0.44 focusy=0.414
+show anna joy scale=1.18 focusx=0.44 focusy=0.414
 anna: "Она на облаках. Мы выше трассы, Итан. У нас запас высоты в целую башню."
 menu numbered=false title="Потратить высоту"
 choice "На финишный разгон"
@@ -935,7 +937,7 @@ if doneAero == 1
 set gliderSpeed = gliderSpeed + 3
 end
 "Каменная крошка барабанит по днищу. Ветер вырывает сигнальный флажок. Игорь дёргает кольцо, и над нами хлопает парус."
-show igor scale=1.5 focusx=0.5 focusy=0.26
+show igor anxious scale=1.5 focusx=0.5 focusy=0.26
 igor: "Вышли! Левый контур горячий. Могу вернуть тягу, если дашь мне секунду."
 menu numbered=false title="Последняя прямая"
 choice "Дать Игорю время"
@@ -973,7 +975,7 @@ bg deck
 music wind loop
 "ТРИУМФ ФАКУЛЬТЕТА"
 "Лента на секунду закрывает лобовое стекло. Мы первые. В наушниках такой вопль, что я машинально проверяю давление."
-show anna scale=1.1 focusx=0.44 focusy=0.452
+show anna joy scale=1.1 focusx=0.44 focusy=0.452
 anna: "Генеральный грант наш! Ректор только что списал долги всему экипажу. Итан, ты теперь официально на третьем курсе."
 show ethan joy scale=1.14 focusx=0.54 focusy=0.433
 ethan: "Есть одна проблема. Я так и не узнал, как сдаётся сопромат."
@@ -1001,7 +1003,7 @@ end
 "Ленту забирает Крофт. Мы пересекаем черту третьими, крыло к крылу с судейским катером. И тут судьи просят повторить наш вираж."
 show igor relieved scale=1 focusx=0.5 focusy=0.5
 igor: "Да мы бы рады. Только у меня колени ещё на предыдущем остались."
-show anna scale=1.18 focusx=0.44 focusy=0.414
+show anna joy scale=1.18 focusx=0.44 focusy=0.414
 anna: "Они посмотрели запись. Три человека на одном управлении. Нам дают специальный грант на модернизацию!"
 hide all
 bg deck
