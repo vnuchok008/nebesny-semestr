@@ -158,6 +158,9 @@ choice "У меня. Беру риск на себя"
  set gliderSpeed = gliderSpeed + 4
  set reputation = reputation + 2
  goto sc06_WorkshopHub
+choice "Доверить сброс Игорю и уточнить маршрут с Анной"
+ set teamTrust = teamTrust + 4
+ goto sc05_PragmaticApproach
 end
 
 # Салфетка из буфета
@@ -197,6 +200,9 @@ choice "Всем участникам"
 choice "Оставить в кабине"
  set gliderSpeed = gliderSpeed + 3
  goto sc06_WorkshopHub
+choice "Передать код Анне и сразу идти к катапульте"
+ set teamTrust = teamTrust + 2
+ goto sc16_CheckPreparedness
 end
 
 # II   Мастерская
@@ -327,14 +333,18 @@ ethan: "Договорились. И давай без твоего любимо
 set doneEngine = 1
 set mask = doneEngine + doneSteering * 2 + doneAero * 4
 menu numbered=false title="Ограничитель снят"
-choice "Вести разгон вдвоём"
+choice "Вести разгон вдвоём; в мастерскую"
  set gliderSpeed = gliderSpeed + 13
  set teamTrust = teamTrust + 4
  goto sc06_WorkshopHub
-choice "Взять на себя весь газ"
+choice "Взять на себя весь газ; в мастерскую"
  set gliderSpeed = gliderSpeed + 17
  set teamTrust = teamTrust - 2
  goto sc06_WorkshopHub
+choice "Согласовать спокойный разгон и идти на старт"
+ set gliderSpeed = gliderSpeed + 11
+ set teamTrust = teamTrust + 2
+ goto sc16_CheckPreparedness
 end
 
 # Звон стекла
@@ -347,15 +357,19 @@ igor: "Из нашего колокола! Так вот куда он дел с
 set doneEngine = 1
 set mask = doneEngine + doneSteering * 2 + doneAero * 4
 menu numbered=false title="Кристалл снова поёт"
-choice "Отдать пломбу кладовщику"
+choice "Отдать пломбу кладовщику; в мастерскую"
  set gliderSpeed = gliderSpeed + 10
  set teamTrust = teamTrust + 2
  set reputation = reputation + 5
  goto sc06_WorkshopHub
-choice "Настроить резонанс по звуку"
+choice "Настроить резонанс по звуку; в мастерскую"
  set gliderSpeed = gliderSpeed + 12
  set teamTrust = teamTrust + 3
  goto sc06_WorkshopHub
+choice "Опломбировать кристалл и идти на старт"
+ set gliderSpeed = gliderSpeed + 9
+ set reputation = reputation + 3
+ goto sc16_CheckPreparedness
 end
 
 # Магнитные рули
@@ -391,13 +405,17 @@ anna: "Руки всё-таки верни. Особенно в поворота
 set doneSteering = 1
 set mask = doneEngine + doneSteering * 2 + doneAero * 4
 menu numbered=false title="Синхронизация"
-choice "Настроить резкий отклик"
+choice "Настроить резкий отклик; в мастерскую"
  set gliderSpeed = gliderSpeed + 12
  goto sc06_WorkshopHub
-choice "Сохранить плавный ход"
+choice "Сохранить плавный ход; в мастерскую"
  set gliderSpeed = gliderSpeed + 8
  set teamTrust = teamTrust + 5
  goto sc06_WorkshopHub
+choice "Зафиксировать средний отклик и выйти на старт"
+ set gliderSpeed = gliderSpeed + 9
+ set teamTrust = teamTrust + 2
+ goto sc16_CheckPreparedness
 end
 
 # Ручная передача
@@ -410,13 +428,17 @@ anna: "Дед на такой летал. Когда я говорила, что
 set doneSteering = 1
 set mask = doneEngine + doneSteering * 2 + doneAero * 4
 menu numbered=false title="Запасной привод"
-choice "Крутить педали по очереди"
+choice "Крутить педали по очереди; в мастерскую"
  set gliderSpeed = gliderSpeed + 2
  set teamTrust = teamTrust + 6
  goto sc06_WorkshopHub
-choice "Повысить передаточное число"
+choice "Повысить передаточное число; в мастерскую"
  set gliderSpeed = gliderSpeed + 5
  goto sc06_WorkshopHub
+choice "Закрепить ручной привод и выйти на старт"
+ set gliderSpeed = gliderSpeed + 3
+ set teamTrust = teamTrust + 3
+ goto sc16_CheckPreparedness
 end
 
 # Бумажное крыло
@@ -443,14 +465,18 @@ ethan: "Вот это да. Даже наш ректор. Причём с сер
 set doneAero = 1
 set mask = doneEngine + doneSteering * 2 + doneAero * 4
 menu numbered=false title="Памятная панель"
-choice "Отнести на трибуну"
+choice "Отнести на трибуну; в мастерскую"
  set gliderSpeed = gliderSpeed + 11
  set reputation = reputation + 7
  goto sc06_WorkshopHub
-choice "Оставить в кабине"
+choice "Оставить в кабине; в мастерскую"
  set gliderSpeed = gliderSpeed + 8
  set teamTrust = teamTrust + 5
  goto sc06_WorkshopHub
+choice "Сохранить панель и выйти на старт"
+ set gliderSpeed = gliderSpeed + 8
+ set reputation = reputation + 2
+ goto sc16_CheckPreparedness
 end
 
 # На два голоса
@@ -463,14 +489,18 @@ igor: "Чтобы элероны встали ровно, надо тянуть 
 set doneAero = 1
 set mask = doneEngine + doneSteering * 2 + doneAero * 4
 menu numbered=false title="Крыло готово"
-choice "Повторить на максимальном угле"
+choice "Повторить на максимальном угле; в мастерскую"
  set gliderSpeed = gliderSpeed + 10
  set teamTrust = teamTrust + 2
  goto sc06_WorkshopHub
-choice "Оставить запас для виража"
+choice "Оставить запас для виража; в мастерскую"
  set gliderSpeed = gliderSpeed + 7
  set teamTrust = teamTrust + 6
  goto sc06_WorkshopHub
+choice "Выставить нейтральный угол и идти на старт"
+ set gliderSpeed = gliderSpeed + 8
+ set teamTrust = teamTrust + 3
+ goto sc16_CheckPreparedness
 end
 
 # III   Стартовая палуба
@@ -518,6 +548,9 @@ choice "Судьям, для общей связи"
  set teamTrust = teamTrust + 5
  set reputation = reputation + 7
  goto sc19_RivalTaunt
+choice "Оставить рацию Игорю и проверить контргайку"
+ set teamTrust = teamTrust + 3
+ goto sc18_WingCheck
 end
 
 # Один оборот
@@ -536,6 +569,10 @@ choice "Попросить проверить за мной"
 choice "Протянуть самому"
  set gliderSpeed = gliderSpeed + 6
  goto sc19_RivalTaunt
+choice "Проверить крепление и без задержек идти к старту"
+ set gliderSpeed = gliderSpeed + 4
+ set teamTrust = teamTrust + 1
+ goto sc21_RaceStart
 end
 
 # Соседняя дорожка
@@ -638,6 +675,10 @@ choice "Держать до отсечки"
  set gliderSpeed = gliderSpeed + 9
  set teamTrust = teamTrust - 4
  goto junction
+choice "Сбросить обороты и проверить сигнал в эфире"
+ set gliderSpeed = gliderSpeed + 2
+ set teamTrust = teamTrust + 3
+ goto signal
 end
 
 # Под облаками
@@ -657,6 +698,10 @@ choice "Поймать поток у стены"
  set gliderSpeed = gliderSpeed + 6
  set teamTrust = teamTrust + 1
  goto junction
+choice "Подняться к внешним бакенам, не заходя на развилку"
+ set gliderSpeed = gliderSpeed + 2
+ set teamTrust = teamTrust + 3
+ goto buoys
 end
 
 # Жёлтый семафор
@@ -775,6 +820,10 @@ choice "Вдвоём вытянуть правый трос"
  set gliderSpeed = gliderSpeed - 2
  set teamTrust = teamTrust + 9
  goto junction
+choice "Закрепить левый трос и сразу идти к воротам"
+ set gliderSpeed = gliderSpeed - 4
+ set teamTrust = teamTrust + 11
+ goto sc23_CanyonObstacle
 end
 
 # Запасной коридор

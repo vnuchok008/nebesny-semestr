@@ -6,6 +6,21 @@ global.VN_GAME_PROTOCOL=require(process.cwd()+"/engine/game-protocol.js")
 const fs=require('fs'),assert=require('assert'),vm=require('vm');
 
 const story=global.STORY, scenes=Object.fromEntries(story.scenes.map(s=>[s.id,s.actions]));
+// Count only choices leading to different scenes, plus gameplay outcomes.
+function walk(actions) {
+ return actions.flatMap(a=>[a,...(a.type==='choice'?a.choices.flatMap(c=>walk(c.actions)):a.type==='if_block'?a.branches.flatMap(b=>walk(b.actions)).concat(walk(a.elseActions||[])):[])])
+}
+function destinations(actions) {return new Set(walk(actions).filter(a=>a.type==='goto').map(a=>a.target))}
+const service=new Set(['title','guide','sc26_Credits']);
+const narrative=story.scenes.filter(s=>!service.has(s.id));
+const direct=narrative.filter(s=>walk(s.actions).some(a=>a.type==='choice'&&new Set(a.choices.flatMap(c=>[...destinations(c.actions)])).size>1));
+const minigames=narrative.filter(s=>walk(s.actions).some(a=>a.type==='game')&&!direct.includes(s));
+assert(narrative.length>=25);
+assert((direct.length+minigames.length)/narrative.length>.70);
+const returns=['sc08_EngineBoost','sc09_EngineCrystal','sc11_SteeringSuccess','sc12_SteeringFail','sc14_AeroLight','sc15_AeroAilerons'];
+for(const id of returns)assert(walk(scenes[id]).some(a=>a.type==='choice'&&a.choices.some(c=>destinations(c.actions).has('sc06_WorkshopHub'))&&a.choices.some(c=>destinations(c.actions).has('sc16_CheckPreparedness'))));
+const expectedEdges=new Set(story.scenes.filter(s=>s.id!=='sc26_Credits').flatMap(s=>[...destinations(s.actions)].map(t=>s.id+' '+t)));
+console.log('Narrative:',narrative.length,'direct choices:',direct.length,'minigame branches:',minigames.length,'voluntary returns:',returns.length,'edges:',expectedEdges.size);
 const visited=new Set(),legs=new Set(),stats={},orders=new Set()
 let seed=1234567;const rand=n=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n
 for(let n=0;n<20000;n++){
@@ -27,7 +42,7 @@ for(let n=0;n<20000;n++){
   let to=step(scenes[id]);assert(to,id);legs.add(id+' '+to);id=to
  }
 }
-console.log(stats,visited.size,legs.size,orders.size);assert(visited.size==43);assert(orders.size==16)
+console.log(stats,visited.size,legs.size,orders.size);assert(visited.size==43);assert(orders.size==16);assert.deepStrictEqual(legs,expectedEdges)
 for(let match of STORY_TEXT.matchAll(/(?:file|cover)=(assets\/[^\s]+)/g))assert(fs.existsSync(match[1]))
 for(let game of ['coil','rift'])for(let won of [false,true,'auto']){
  let script=fs.readFileSync('assets/games/'+game+'.html','utf8').split('<script>')[1].split('</script>')[0]
