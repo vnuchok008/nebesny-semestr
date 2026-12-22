@@ -1,0 +1,1036 @@
+window.STORY_TEXT = `
+[meta]
+title="Небесный семестр"
+projectId=sky-semester-kgu-26
+startScene=title
+lang=ru
+mode=debug
+autosave=true
+engine.optimized=false
+transition=fade
+transitionMs=150
+aboutEnabled=true
+aboutTitle="О новелле"
+aboutText="Небесный семестр · 12+[br]Учебная визуальная новелла · 2026[br]Движок VN Vertical Engine — Илья Барило.[br][br]Для победы нужна скорость 90. Если скорости не хватит, доверие 35 спасёт факультет. Репутация открывает помощь соперника. Нажмите на текст для продолжения, на диаграмму для просмотра графа."
+
+[bg]
+deck file=assets/backgrounds/bg-uni-yard-night-wide.webp
+hangar file=assets/backgrounds/bg-it-lab.webp
+race file=assets/backgrounds/bg-campus-hall.webp
+archive file=assets/backgrounds/bg-library-evening-wide.webp
+cover file=assets/backgrounds/cover.webp
+
+[char]
+ethan file=assets/characters/p2.webp name="Итан Росс" color=#FFCF86
+ethan emotion=neutral file=assets/characters/p2.webp
+ethan emotion=work file=assets/characters/p3.webp
+ethan emotion=joy file=assets/characters/p4.webp
+anna file=assets/characters/p5.webp name="Анна Линд" color=#FFE0AE
+igor file=assets/characters/p6.webp name="Игорь Вайс" color=#83F5E7
+val file=assets/characters/p7.webp name="Валдис Крофт" color=#CAD9FF
+
+[audio]
+wind file=assets/audio/harbor.mp3 volume=0.75
+chase file=assets/audio/flight.mp3 volume=0.8
+
+[game]
+coil file=assets/games/coil.html title="Магнитные рули" description="Совместите фазы трёх катушек." cover=assets/backgrounds/bg-it-lab.webp
+rift file=assets/games/rift.html title="Туманный Разлом" description="Проведите челнок через пять ворот." cover=assets/backgrounds/bg-campus-hall.webp
+
+[var]
+gliderSpeed = 50
+teamTrust = 10
+reputation = 10
+doneEngine = 0
+doneSteering = 0
+doneAero = 0
+mask = 0
+chart = 0
+radio = 0
+rescue = 0
+boost = 0
+roll = 0
+chance = 0
+marks = 0
+
+[scene]
+
+# Небесный семестр
+scene title
+hide all
+bg cover
+menu numbered=false title="Небесный семестр"
+choice "Начать полёт   →"
+ goto sc01_Prologue
+choice "Как играть"
+ goto guide
+end
+
+# Памятка капитана
+scene guide
+hide all
+bg archive scale=1.2 focusx=0.27 focusy=0.68
+"Нажимай на текст для продолжения. Перед вылетом можно посетить три стенда в любом порядке. С каждого забираешь одну модификацию."
+"Тяга — твоя скорость. Для победы нужно 90. Даже если отстанешь, 35 доверия хватит для командного гранта."
+"При репутации от 20 соперник поделится частотой. В мини-играх можно передать управление автоматике. Звук и граф доступны сверху."
+menu numbered=false title="Бортовая памятка"
+choice "К первой главе"
+ goto sc01_Prologue
+choice "К обложке"
+ goto title
+end
+
+# I   Последний звонок
+scene sc01_Prologue
+hide all
+bg deck
+music wind loop
+"Колокол на верхней палубе пробил дважды. На третий удар ему уже наклеили бирку «Лот 047»."
+show ethan neutral scale=1.1 focusx=0.54 focusy=0.452
+ethan: "Простите, а чем нам завтра на пары звонить?"
+"Кладовщик молча указал на бирку у меня за спиной. «Лот 048. Дирижабль учебный. На разборку»."
+hide all
+"До торгов оставались сутки. До старта Небесных Игр — сорок минут. Победитель получал грант, которого хватило бы выкупить весь «Цеппелин-Прайм»."
+"В кармане звякнул ключ от «Буревестника». Второй год на эфиромеханике, три долга и целых девять минут в должности капитана."
+menu numbered=false title="Где собираем экипаж?"
+choice "В рубке у Анны"
+ goto sc02_BridgeMeeting
+choice "У стапелей с Игорем"
+ goto sc03_SoloInspection
+end
+
+# Одна лишняя линия
+scene sc02_BridgeMeeting
+hide all
+bg archive scale=1.32 focusx=0.4 focusy=0.32
+show anna scale=1 focusx=0.44 focusy=0.5
+anna: "Смотри на эту карту. Вчера у Крофта под килем было две магнитных рельсы. Сегодня в отчёте одна."
+show ethan neutral scale=1.18 focusx=0.54 focusy=0.414
+ethan: "Знаменитая столичная экономия чернил?"
+show anna scale=1.38 focusx=0.44 focusy=0.318
+anna: "Они просили стереть вторую. Я отказалась. Так у тебя появился штурман без команды."
+menu numbered=false title="Что делать с картой?"
+choice "Отнести оригинал судьям"
+ set teamTrust = teamTrust + 2
+ set reputation = reputation + 10
+ goto sc05_PragmaticApproach
+choice "Попросить Анну вести нас"
+ set teamTrust = teamTrust + 6
+ set reputation = reputation + 2
+ goto sc04_RallyTeam
+end
+
+# Под килем
+scene sc03_SoloInspection
+hide all
+bg hangar scale=1.1 focusx=0.55 focusy=0.55
+"Из-под крыла торчали два ботинка. На левом мелом было написано «лево»."
+show igor scale=1.18 focusx=0.5 focusy=0.414
+igor: "Это на случай, если я выгляну за борт и забуду. Итан, я серьёзно. Когда вижу внизу облака, пальцы немеют."
+show ethan work scale=1.38 focusx=0.54 focusy=0.318
+ethan: "А если сделать так, чтобы ты видел только приборы?"
+menu numbered=false title="До вылета 36 минут"
+choice "Перенести щиток внутрь"
+ set teamTrust = teamTrust + 8
+ goto sc04_RallyTeam
+choice "Обсудить места за завтраком"
+ set gliderSpeed = gliderSpeed + 3
+ set teamTrust = teamTrust + 2
+ goto sc05_PragmaticApproach
+end
+
+# Три подписи
+scene sc04_RallyTeam
+hide all
+bg hangar
+"На заявке одно поле для подписи. Я делю его карандашом на три."
+show igor scale=1.38 focusx=0.5 focusy=0.318
+igor: "Погоди. То есть если скажу «сброс», ты сбросишь тягу? Даже у самой ленты?"
+show ethan neutral scale=1.1 focusx=0.54 focusy=0.452
+ethan: "Даже если ректор будет держать её зубами."
+menu numbered=false title="Последнее слово при перегреве"
+choice "У Игоря. Вписать в протокол"
+ set teamTrust = teamTrust + 6
+ set reputation = reputation + 3
+ goto sc06_WorkshopHub
+choice "У меня. Беру риск на себя"
+ set gliderSpeed = gliderSpeed + 4
+ set reputation = reputation + 2
+ goto sc06_WorkshopHub
+end
+
+# Салфетка из буфета
+scene sc05_PragmaticApproach
+hide all
+bg archive scale=1.2 focusx=0.27 focusy=0.68
+"Буфет уже разобрали. Сидим в читальном зале, делим последнюю булку. На салфетке Анна рисует поперечный срез каньона."
+show anna scale=1.1 focusx=0.44 focusy=0.452
+anna: "Вторая линия — старая почтовая ветка. На ней можно обойти затор. Нужен позывной."
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "Могу поискать в каталоге. Или прогреть кристалл. Рук у меня пока две."
+menu numbered=false title="Поручение Искре"
+choice "Найти позывной почтовой ветки"
+ set teamTrust = teamTrust + 3
+ goto scMap
+choice "Прогреть кристалл"
+ set gliderSpeed = gliderSpeed + 6
+ set reputation = reputation + 2
+ goto sc06_WorkshopHub
+end
+
+# Почта над бездной
+scene scMap
+hide all
+bg archive scale=1.48 focusx=0.65 focusy=0.41
+set chart = 1
+"В корешке книги рейсов застрял билет. Пробитый компостером узор похож на созвездие."
+show anna scale=1 focusx=0.44 focusy=0.5
+anna: "Точка, точка, тире. Станция «Маяк». Отметила на карте."
+show ethan neutral scale=1.18 focusx=0.54 focusy=0.414
+ethan: "Кто-то ведь каждое утро носил через эту пропасть газеты."
+menu numbered=false title="Кому передать код?"
+choice "Всем участникам"
+ set teamTrust = teamTrust + 1
+ set reputation = reputation + 8
+ goto sc06_WorkshopHub
+choice "Оставить в кабине"
+ set gliderSpeed = gliderSpeed + 3
+ goto sc06_WorkshopHub
+end
+
+# II   Мастерская
+scene sc06_WorkshopHub
+hide all
+bg hangar
+if mask == 0
+show ethan work scale=1.18 focusx=0.54 focusy=0.414
+ethan: "Над верстаком три лампы. Когда закончим со стендом, его цепь уйдёт на борт. Второй попытки не будет."
+else
+hide all
+"На табло уже мигает номер нашего борта. Менять узлы ещё можно, пока не отдали швартовы."
+end
+if mask == 0
+menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
+choice "Турбины"
+ goto sc07_EngineBranch
+choice "Магнитные рули"
+ goto sc10_SteeringBranch
+choice "Крылья"
+ goto sc13_AeroBranch
+choice "На стартовую палубу"
+ goto sc16_CheckPreparedness
+end
+elif mask == 1
+menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
+choice "Магнитные рули"
+ goto sc10_SteeringBranch
+choice "Крылья"
+ goto sc13_AeroBranch
+choice "На стартовую палубу"
+ goto sc16_CheckPreparedness
+end
+elif mask == 2
+menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
+choice "Турбины"
+ goto sc07_EngineBranch
+choice "Крылья"
+ goto sc13_AeroBranch
+choice "На стартовую палубу"
+ goto sc16_CheckPreparedness
+end
+elif mask == 3
+menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
+choice "Крылья"
+ goto sc13_AeroBranch
+choice "На стартовую палубу"
+ goto sc16_CheckPreparedness
+end
+elif mask == 4
+menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
+choice "Турбины"
+ goto sc07_EngineBranch
+choice "Магнитные рули"
+ goto sc10_SteeringBranch
+choice "На стартовую палубу"
+ goto sc16_CheckPreparedness
+end
+elif mask == 5
+menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
+choice "Магнитные рули"
+ goto sc10_SteeringBranch
+choice "На стартовую палубу"
+ goto sc16_CheckPreparedness
+end
+elif mask == 6
+menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
+choice "Турбины"
+ goto sc07_EngineBranch
+choice "На стартовую палубу"
+ goto sc16_CheckPreparedness
+end
+else
+menu numbered=false title="Все узлы на борту"
+choice "Выйти на старт"
+ goto sc16_CheckPreparedness
+choice "Сверить карту в архиве"
+ goto lastMap
+end
+end
+
+# Оборотная сторона
+scene lastMap
+hide all
+bg archive scale=1.1 focusx=0.55 focusy=0.55
+if chart == 1
+show anna scale=1.38 focusx=0.44 focusy=0.318
+anna: "Билет реагирует на тепло! На обороте проступило расписание. Почтовый поезд проходит ровно за минуту до нас."
+else
+show igor scale=1.1 focusx=0.5 focusy=0.452
+igor: "Из старого атласа выпал билет до станции «Маяк». Точка, точка, тире. По этому коду можно открыть почтовую ветку!"
+set chart = 1
+end
+menu numbered=false title="Перед стартом"
+choice "Записать частоту для всех"
+ set teamTrust = teamTrust + 2
+ set reputation = reputation + 6
+ goto sc16_CheckPreparedness
+choice "Рассчитать попутный поток"
+ set gliderSpeed = gliderSpeed + 3
+ goto sc16_CheckPreparedness
+end
+
+# Сердце машины
+scene sc07_EngineBranch
+hide all
+bg hangar
+show ethan work scale=1.1 focusx=0.54 focusy=0.452
+ethan: "Под пальцами кристалл стучит вдвое чаще обычного. В пазах медная пыль."
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "Можно снять ограничитель. Получим отличный разгон, но на втором витке придётся охлаждать вручную."
+menu numbered=false title="Турбина"
+choice "Готовить форсаж"
+ goto sc08_EngineBoost
+choice "Вычищать пазы"
+ goto sc09_EngineCrystal
+end
+
+# Красная черта
+scene sc08_EngineBoost
+hide all
+bg hangar scale=1.2 focusx=0.27 focusy=0.68
+set boost = 1
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "На девяти тысячах оборотов открою клапан. Дай знак, когда стрелка войдёт в красную зону."
+show ethan work scale=1.18 focusx=0.54 focusy=0.414
+ethan: "Договорились. И давай без твоего любимого «примерно»."
+set doneEngine = 1
+set mask = doneEngine + doneSteering * 2 + doneAero * 4
+menu numbered=false title="Ограничитель снят"
+choice "Вести разгон вдвоём"
+ set gliderSpeed = gliderSpeed + 13
+ set teamTrust = teamTrust + 4
+ goto sc06_WorkshopHub
+choice "Взять на себя весь газ"
+ set gliderSpeed = gliderSpeed + 17
+ set teamTrust = teamTrust - 2
+ goto sc06_WorkshopHub
+end
+
+# Звон стекла
+scene sc09_EngineCrystal
+hide all
+bg hangar scale=1.48 focusx=0.65 focusy=0.41
+"Игорь подставляет под кристалл блюдце. На дне среди пыли блестит крохотная стальная пломба с номером 047."
+show igor scale=1.18 focusx=0.5 focusy=0.414
+igor: "Из нашего колокола! Так вот куда он дел свой третий удар."
+set doneEngine = 1
+set mask = doneEngine + doneSteering * 2 + doneAero * 4
+menu numbered=false title="Кристалл снова поёт"
+choice "Отдать пломбу кладовщику"
+ set gliderSpeed = gliderSpeed + 10
+ set teamTrust = teamTrust + 2
+ set reputation = reputation + 5
+ goto sc06_WorkshopHub
+choice "Настроить резонанс по звуку"
+ set gliderSpeed = gliderSpeed + 12
+ set teamTrust = teamTrust + 3
+ goto sc06_WorkshopHub
+end
+
+# Магнитные рули
+scene sc10_SteeringBranch
+hide all
+bg hangar scale=1.32 focusx=0.4 focusy=0.32
+show anna scale=1.38 focusx=0.44 focusy=0.318
+anna: "Нос гуляет на три градуса. Совмести светлые метки на катушках. Если времени жалко, доверь это автомату."
+set chance = gliderSpeed + teamTrust - 15
+if chance > 95
+set chance = 95
+end
+"У автомата {chance}% шанса попасть в допуск. Ручная настройка зависит только от тебя."
+game coil difficulty=2 result=roll
+if roll == 101
+goto sc11_SteeringSuccess
+elif roll <= 0
+goto sc12_SteeringFail
+elif roll <= chance
+goto sc11_SteeringSuccess
+else
+goto sc12_SteeringFail
+end
+
+# Точное совпадение
+scene sc11_SteeringSuccess
+hide all
+bg hangar scale=1.1 focusx=0.55 focusy=0.55
+show ethan joy scale=1.14 focusx=0.54 focusy=0.433
+ethan: "На стенде три огня слились в один. Смотри, Анна, рули стоят даже без рук!"
+show anna scale=1 focusx=0.44 focusy=0.5
+anna: "Руки всё-таки верни. Особенно в поворотах."
+set doneSteering = 1
+set mask = doneEngine + doneSteering * 2 + doneAero * 4
+menu numbered=false title="Синхронизация"
+choice "Настроить резкий отклик"
+ set gliderSpeed = gliderSpeed + 12
+ goto sc06_WorkshopHub
+choice "Сохранить плавный ход"
+ set gliderSpeed = gliderSpeed + 8
+ set teamTrust = teamTrust + 5
+ goto sc06_WorkshopHub
+end
+
+# Ручная передача
+scene sc12_SteeringFail
+hide all
+bg hangar
+"Стрелка ткнулась в край шкалы. Анна вытащила из-под стола велосипедную цепь."
+show anna scale=1 focusx=0.44 focusy=0.5
+anna: "Дед на такой летал. Когда я говорила, что мне нужен второй пилот, я имела в виду правую педаль."
+set doneSteering = 1
+set mask = doneEngine + doneSteering * 2 + doneAero * 4
+menu numbered=false title="Запасной привод"
+choice "Крутить педали по очереди"
+ set gliderSpeed = gliderSpeed + 2
+ set teamTrust = teamTrust + 6
+ goto sc06_WorkshopHub
+choice "Повысить передаточное число"
+ set gliderSpeed = gliderSpeed + 5
+ goto sc06_WorkshopHub
+end
+
+# Бумажное крыло
+scene sc13_AeroBranch
+hide all
+bg hangar scale=1.2 focusx=0.27 focusy=0.68
+"У форточки Анна пускает бумажный самолётик. Он делает мёртвую петлю и падает мне в нагрудный карман."
+show anna scale=1.18 focusx=0.44 focusy=0.414
+anna: "Тяжёлый нос. Наш ведёт себя точно так же."
+menu numbered=false title="Как перенести центр тяжести?"
+choice "Снять обтекатели"
+ goto sc14_AeroLight
+choice "Поставить элероны"
+ goto sc15_AeroAilerons
+end
+
+# Под краской
+scene sc14_AeroLight
+hide all
+bg hangar scale=1.48 focusx=0.65 focusy=0.41
+"Под листом обшивки обнаружились десятки имён. Выпускники ставили здесь подписи перед каждым стартом."
+show ethan neutral scale=1.38 focusx=0.54 focusy=0.318
+ethan: "Вот это да. Даже наш ректор. Причём с сердечком."
+set doneAero = 1
+set mask = doneEngine + doneSteering * 2 + doneAero * 4
+menu numbered=false title="Памятная панель"
+choice "Отнести на трибуну"
+ set gliderSpeed = gliderSpeed + 11
+ set reputation = reputation + 7
+ goto sc06_WorkshopHub
+choice "Оставить в кабине"
+ set gliderSpeed = gliderSpeed + 8
+ set teamTrust = teamTrust + 5
+ goto sc06_WorkshopHub
+end
+
+# На два голоса
+scene sc15_AeroAilerons
+hide all
+bg hangar scale=1.32 focusx=0.4 focusy=0.32
+show igor scale=1.1 focusx=0.5 focusy=0.452
+igor: "Чтобы элероны встали ровно, надо тянуть с двух концов. На счёт три. Раз, два…"
+"Вместо «три» Игорь чихает. Ключи щёлкают разом."
+set doneAero = 1
+set mask = doneEngine + doneSteering * 2 + doneAero * 4
+menu numbered=false title="Крыло готово"
+choice "Повторить на максимальном угле"
+ set gliderSpeed = gliderSpeed + 10
+ set teamTrust = teamTrust + 2
+ goto sc06_WorkshopHub
+choice "Оставить запас для виража"
+ set gliderSpeed = gliderSpeed + 7
+ set teamTrust = teamTrust + 6
+ goto sc06_WorkshopHub
+end
+
+# III   Стартовая палуба
+scene sc16_CheckPreparedness
+hide all
+bg deck scale=1.1 focusx=0.55 focusy=0.55
+if mask == 0
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "Мы даже кожух не открывали. Надеюсь, прошлогодние настройки ещё годятся."
+elif mask == 7
+show ethan joy scale=1.14 focusx=0.54 focusy=0.433
+ethan: "Три зелёных лампы. Я даже сфотографировал. Отец никогда не поверит."
+else
+show anna scale=1.38 focusx=0.44 focusy=0.318
+anna: "Остальные узлы летят как есть. Ветер с востока, окно на старт — девяносто секунд."
+end
+hide all
+bg deck scale=1.42 focusx=0.36 focusy=0.75
+if doneAero == 1
+"Крылья больше не клюют вниз. Наш бумажный самолётик на приборной панели повторил движение."
+elif doneSteering == 1
+"Игорь кладёт ладонь на рычаг. Нос челнока послушно поворачивается к первой арке."
+end
+"Катапульта вздрагивает. У поручня уже нет колокола. На его месте светлый круг."
+menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
+choice "Собрать экипаж у люка"
+ goto sc17_TeamBriefing
+choice "Ещё раз пройтись с ключом"
+ goto sc18_WingCheck
+end
+
+# Слово капитана
+scene sc17_TeamBriefing
+hide all
+bg deck
+show ethan neutral scale=1.18 focusx=0.54 focusy=0.414
+ethan: "Если связь ляжет, стучите по трубам. Один раз — держим. Два — уходим вверх. Три…"
+show igor scale=1.38 focusx=0.5 focusy=0.318
+igor: "Три — возвращаемся домой. Запомнил."
+menu numbered=false title="Кому отдать резервную рацию?"
+choice "Игорю, на случай перегрева"
+ set teamTrust = teamTrust + 8
+ goto sc19_RivalTaunt
+choice "Судьям, для общей связи"
+ set teamTrust = teamTrust + 5
+ set reputation = reputation + 7
+ goto sc19_RivalTaunt
+end
+
+# Один оборот
+scene sc18_WingCheck
+hide all
+bg hangar scale=1.2 focusx=0.27 focusy=0.68
+show ethan work scale=1.38 focusx=0.54 focusy=0.318
+ethan: "Вот и наш свист. Контргайку на тяге кто-то накрутил задом наперёд."
+show igor scale=1.1 focusx=0.5 focusy=0.452
+igor: "Ты. Вчера. В половине четвёртого. Я даже записал, чтобы утром спросить зачем."
+menu numbered=false title="До старта полминуты"
+choice "Попросить проверить за мной"
+ set gliderSpeed = gliderSpeed + 4
+ set teamTrust = teamTrust + 4
+ goto sc19_RivalTaunt
+choice "Протянуть самому"
+ set gliderSpeed = gliderSpeed + 6
+ goto sc19_RivalTaunt
+end
+
+# Соседняя дорожка
+scene sc19_RivalTaunt
+hide all
+bg deck scale=1.48 focusx=0.65 focusy=0.41
+show val scale=1.5 focusx=0.44 focusy=0.26
+val: "Росс, у вас на хвосте ценник. Покупатель уже нашёлся?"
+show ethan neutral scale=1 focusx=0.54 focusy=0.5
+ethan: "А у тебя на правой лыже лёд."
+"Улыбка Крофта гаснет. Он смотрит налево. По правому борту у него слепая зона."
+menu numbered=false title="Микрофон открыт"
+choice "Подсказать, где сбить лёд"
+ set teamTrust = teamTrust + 3
+ set reputation = reputation + 10
+ goto sc20_CalmResponse
+choice "Предложить спор на финиш"
+ set gliderSpeed = gliderSpeed + 4
+ set reputation = reputation - 3
+ goto sc20_FieryResponse
+end
+
+# Открытая частота
+scene sc20_CalmResponse
+hide all
+bg deck scale=1.32 focusx=0.4 focusy=0.32
+show val scale=1 focusx=0.44 focusy=0.5
+val: "Вижу. Спасибо. Слушай, в каньоне у меня вчера дважды пропадал сигнал. Ваш штурман был прав."
+show anna scale=1.18 focusx=0.44 focusy=0.414
+anna: "Слышал, Итан? Жаль, что у меня нет этого на бумаге."
+menu numbered=false title="Ответ Крофту"
+choice "Сохранить запись для Анны"
+ set teamTrust = teamTrust + 4
+ set reputation = reputation + 3
+ goto sc21_RaceStart
+choice "Узнать скорость встречного ветра"
+ set gliderSpeed = gliderSpeed + 3
+ goto sc21_RaceStart
+end
+
+# Цена пари
+scene sc20_FieryResponse
+hide all
+bg deck scale=1.1 focusx=0.55 focusy=0.55
+show val scale=1.18 focusx=0.44 focusy=0.414
+val: "Если обойдёшь меня, я сам приеду красить вашу посудину. А если проиграешь?"
+show ethan joy scale=1.14 focusx=0.54 focusy=0.433
+ethan: "Поставлю тебе второе зеркало. Правое."
+menu numbered=false title="Зафиксировать пари"
+choice "Пожать руку перед камерами"
+ set reputation = reputation + 6
+ goto sc21_RaceStart
+choice "Попросить Анну засечь время"
+ set gliderSpeed = gliderSpeed + 2
+ set teamTrust = teamTrust + 2
+ goto sc21_RaceStart
+end
+
+# IV   Отрыв
+scene sc21_RaceStart
+hide all
+bg race
+music chase loop
+"Трос уходит из-под ног. Два удара сердца мы висим неподвижно, а потом весь архипелаг Целестия рвётся вверх."
+show anna scale=1.38 focusx=0.44 focusy=0.318
+anna: "До первой арки восемь секунд. Выше облаков боковой ветер. Под ними нас потянет в ложбину."
+if boost == 1
+show igor scale=1.1 focusx=0.5 focusy=0.452
+igor: "На форсаже открою клапан. Итан, не забудь про красную черту!"
+end
+menu numbered=false title="Тяга {gliderSpeed} · Доверие {teamTrust} · Репутация {reputation}"
+choice "Рвануть над облаками"
+ goto sc22_BoostStart
+choice "Спланировать в ложбину"
+ goto sc22_GlideStart
+end
+
+# Верхняя дуга
+scene sc22_BoostStart
+hide all
+bg race scale=1.2 focusx=0.27 focusy=0.68
+if teamTrust >= 25
+show igor scale=1.1 focusx=0.5 focusy=0.452
+igor: "Я уже у клапана. Тебе даже оборачиваться не надо."
+set gliderSpeed = gliderSpeed + 2
+hide all
+end
+"Стрелка скрывается за красной риской. Слышу, как Игорь считает сквозь зубы."
+if boost == 1
+set gliderSpeed = gliderSpeed + 3
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "Ограничителя нет, можем взять ещё три деления!"
+end
+menu numbered=false title="Девять тысяч оборотов"
+choice "Подать знак Игорю"
+ set gliderSpeed = gliderSpeed + 6
+ set teamTrust = teamTrust + 4
+ goto junction
+choice "Держать до отсечки"
+ set gliderSpeed = gliderSpeed + 9
+ set teamTrust = teamTrust - 4
+ goto junction
+end
+
+# Под облаками
+scene sc22_GlideStart
+hide all
+bg race scale=1.48 focusx=0.65 focusy=0.41
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "Смотри, облака совсем рядом. Как будто снег на подоконнике. Я, кажется, впервые смотрю вниз."
+show anna scale=1.18 focusx=0.44 focusy=0.414
+anna: "Впереди развилка. Там висит почтовый семафор."
+menu numbered=false title="Выход из ложбины"
+choice "Пусть Игорь ведёт по приборам"
+ set gliderSpeed = gliderSpeed + 3
+ set teamTrust = teamTrust + 7
+ goto junction
+choice "Поймать поток у стены"
+ set gliderSpeed = gliderSpeed + 6
+ set teamTrust = teamTrust + 1
+ goto junction
+end
+
+# Жёлтый семафор
+scene junction
+hide all
+bg race scale=1.32 focusx=0.4 focusy=0.32
+if rescue == 1
+show anna scale=1.18 focusx=0.44 focusy=0.414
+anna: "Мы опять у семафора. Теперь за нами чисто. До закрытия каньона один проход!"
+elif radio == 1
+show igor scale=1.38 focusx=0.5 focusy=0.318
+igor: "Сигнал повторяется. Кто-то стучит по трубе. Два удара, пауза. Два удара."
+else
+bg race scale=1.36 focusx=0.74 focusy=0.28
+"За кормой затихает знакомый свист. В зеркале у Крофта горит один синий габарит вместо двух."
+end
+if chart == 1
+if rescue == 1
+menu numbered=false title="Развилка  ·  Маяк"
+choice "Войти в каньон"
+ goto sc23_CanyonObstacle
+choice "Через почтовую ветку"
+ goto post
+end
+elif radio == 1
+menu numbered=false title="Развилка  ·  Маяк"
+choice "Войти в каньон"
+ goto sc23_CanyonObstacle
+choice "Через почтовую ветку"
+ goto post
+choice "Развернуться за Крофтом"
+ goto tow
+end
+else
+menu numbered=false title="Развилка  ·  Маяк"
+choice "Войти в каньон"
+ goto sc23_CanyonObstacle
+choice "Через почтовую ветку"
+ goto post
+choice "Проверить сигнал в эфире"
+ goto signal
+end
+end
+else
+if rescue == 1
+menu numbered=false title="Развилка  ·  Маяк"
+choice "Войти в каньон"
+ goto sc23_CanyonObstacle
+choice "Вдоль внешних бакенов"
+ goto buoys
+end
+elif radio == 1
+menu numbered=false title="Развилка  ·  Маяк"
+choice "Войти в каньон"
+ goto sc23_CanyonObstacle
+choice "Вдоль внешних бакенов"
+ goto buoys
+choice "Развернуться за Крофтом"
+ goto tow
+end
+else
+menu numbered=false title="Развилка  ·  Маяк"
+choice "Войти в каньон"
+ goto sc23_CanyonObstacle
+choice "Вдоль внешних бакенов"
+ goto buoys
+choice "Проверить сигнал в эфире"
+ goto signal
+end
+end
+end
+
+# Чужой позывной
+scene signal
+hide all
+bg race scale=1.1 focusx=0.55 focusy=0.55
+set radio = 1
+show val scale=1.5 focusx=0.44 focusy=0.26
+val: "…вижу два пути… правую лыжу заклинило… Кто слышит, отзовитесь!"
+if reputation >= 20
+set chart = 1
+show val scale=1.1 focusx=0.44 focusy=0.452
+val: "Росс, это ты? Лови частоту аварийной почтовой ветки. Ты её всем передашь, я знаю."
+else
+show anna scale=1 focusx=0.44 focusy=0.5
+anna: "Диспетчер требует подтверждение от капитана академии. Доступ к его данным закрыт."
+end
+menu numbered=false title="Крофт теряет высоту"
+choice "Идти на помощь сейчас"
+ goto tow
+choice "Вызвать спасателей и вернуться к развилке"
+ set teamTrust = teamTrust + 2
+ set reputation = reputation + 4
+ goto junction
+end
+
+# Обратный курс
+scene tow
+hide all
+bg race
+set rescue = 1
+set radio = 1
+set reputation = reputation + 12
+show anna scale=1.5 focusx=0.44 focusy=0.26
+anna: "У нас один буксир и два крюка. Возьмёшь за левый — потеряем скорость. Правый прямо над обрывом."
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "Я выйду. Только говорите со мной. Что угодно. Как там наша булка?"
+show ethan neutral scale=1.18 focusx=0.54 focusy=0.414
+ethan: "Половина у меня в кармане. После финиша разделим на четверых."
+menu numbered=false title="Зацепить лыжу и вернуться"
+choice "Остаться рядом с Игорем"
+ set gliderSpeed = gliderSpeed - 5
+ set teamTrust = teamTrust + 13
+ goto junction
+choice "Вдвоём вытянуть правый трос"
+ set gliderSpeed = gliderSpeed - 2
+ set teamTrust = teamTrust + 9
+ goto junction
+end
+
+# Запасной коридор
+scene buoys
+hide all
+bg race scale=1.2 focusx=0.27 focusy=0.68
+"На каждом бакене нарисована стрелка. На последнем — два кружка и чёрточка."
+show anna scale=1 focusx=0.44 focusy=0.5
+anna: "Почтовый код! Могу открыть обход. Но придётся сбросить скорость."
+menu numbered=false title="Боковой вход"
+choice "Нырнуть в почтовый тоннель"
+ set gliderSpeed = gliderSpeed - 2
+ set teamTrust = teamTrust + 2
+ goto post
+choice "Резко срезать к воротам"
+ set gliderSpeed = gliderSpeed + 3
+ set teamTrust = teamTrust - 2
+ goto sc23_CanyonObstacle
+end
+
+# Станция «Маяк»
+scene post
+hide all
+bg race scale=1.48 focusx=0.65 focusy=0.41
+"Семафор мигнул зелёным. За аркой — крошечный перрон и полная сумка писем. Первое на имя ректора."
+show igor scale=1.18 focusx=0.5 focusy=0.414
+igor: "Смотри на дату. Они тут с прошлого семестра!"
+show anna scale=1.38 focusx=0.44 focusy=0.318
+anna: "Транспортное кольцо вернёт нас к каньону. У нас есть секунд пять."
+menu numbered=false title="Старая почта"
+choice "Забрать письма на борт"
+ set teamTrust = teamTrust + 5
+ set reputation = reputation + 6
+ goto mail
+choice "Выйти в поток за поездом"
+ set gliderSpeed = gliderSpeed + 6
+ goto sc23_CanyonObstacle
+end
+
+# Сумка почтальона
+scene mail
+hide all
+bg race scale=1.32 focusx=0.4 focusy=0.32
+set marks = 1
+"На казённом конверте синий штамп «Стипендиальная комиссия». Мне вдруг очень хочется, чтобы он ещё полгода полежал на перроне."
+show ethan neutral scale=1.38 focusx=0.54 focusy=0.318
+ethan: "Игорь, убери подальше. Если открою сейчас, можешь сразу высаживать меня здесь."
+menu numbered=false title="До рифов три секунды"
+choice "Закрепить под сиденьем"
+ set gliderSpeed = gliderSpeed + 2
+ goto sc23_CanyonObstacle
+choice "Передать Анне"
+ set teamTrust = teamTrust + 3
+ goto sc23_CanyonObstacle
+end
+
+# Пять ворот
+scene sc23_CanyonObstacle
+hide all
+bg race scale=1.1 focusx=0.55 focusy=0.55
+if doneSteering == 1
+set reputation = reputation + 1
+"Судейский пост принял сигнал с нашего стенда. За проверку рулей начислили балл экипажу."
+end
+show anna scale=1.1 focusx=0.44 focusy=0.452
+anna: "Впереди каменные рифы. Золотые створы безопасны. Перестраивайся заранее, можно проскочить четыре из пяти."
+set chance = gliderSpeed + teamTrust - 25 + doneSteering * 5
+if chance > 95
+set chance = 95
+end
+"Автопилот оценивает шанс в {chance}%. Можно пройти вручную."
+game rift difficulty=2 result=roll
+if roll == 101
+goto sc23_RaceGood
+elif roll <= 0
+goto sc23_RaceBad
+elif roll <= chance
+goto sc23_RaceGood
+else
+goto sc23_RaceBad
+end
+
+# Чистый проход
+scene sc23_RaceGood
+hide all
+bg race
+show ethan joy scale=1.14 focusx=0.54 focusy=0.433
+ethan: "На выходе ни царапины! Стоп. А куда делась наша тень?"
+show anna scale=1.18 focusx=0.44 focusy=0.414
+anna: "Она на облаках. Мы выше трассы, Итан. У нас запас высоты в целую башню."
+menu numbered=false title="Потратить высоту"
+choice "На финишный разгон"
+ set gliderSpeed = gliderSpeed + 12
+ goto sc24_EndingCalculation
+choice "На общий вираж"
+ set gliderSpeed = gliderSpeed + 7
+ set teamTrust = teamTrust + 6
+ goto sc24_EndingCalculation
+end
+
+# Аварийный парус
+scene sc23_RaceBad
+hide all
+bg race scale=1.2 focusx=0.27 focusy=0.68
+if doneAero == 1
+"Крыло принимает удар. Лёгкая рама пружинит и возвращает нас на рельс. Сохраняем три деления тяги."
+set gliderSpeed = gliderSpeed + 3
+end
+"Каменная крошка барабанит по днищу. Ветер вырывает сигнальный флажок. Игорь дёргает кольцо, и над нами хлопает парус."
+show igor scale=1.5 focusx=0.5 focusy=0.26
+igor: "Вышли! Левый контур горячий. Могу вернуть тягу, если дашь мне секунду."
+menu numbered=false title="Последняя прямая"
+choice "Дать Игорю время"
+ set gliderSpeed = gliderSpeed - 3
+ set teamTrust = teamTrust + 6
+ goto sc24_EndingCalculation
+choice "Дотянуть на правом контуре"
+ set gliderSpeed = gliderSpeed + 1
+ set teamTrust = teamTrust - 2
+ goto sc24_EndingCalculation
+end
+
+# V   Третий удар
+scene sc24_EndingCalculation
+hide all
+bg race scale=1.48 focusx=0.65 focusy=0.41
+if rescue == 1
+show val scale=1.38 focusx=0.44 focusy=0.318
+val: "«Буревестник», я снова на рельсе. С меня четыре булки. Но ленту просто так не отдам!"
+else
+"Диспетчер сообщает, что Крофт на запасной лыже вернулся в гонку. За спиной опять свистят две турбины."
+end
+if gliderSpeed >= 90
+goto sc25_EndVictory
+elif teamTrust >= 35
+goto sc25_SpecialGrant
+else
+goto sc25_Conserve
+end
+
+# Триумф факультета
+scene sc25_EndVictory
+hide all
+bg deck
+music wind loop
+"ТРИУМФ ФАКУЛЬТЕТА"
+"Лента на секунду закрывает лобовое стекло. Мы первые. В наушниках такой вопль, что я машинально проверяю давление."
+show anna scale=1.1 focusx=0.44 focusy=0.452
+anna: "Генеральный грант наш! Ректор только что списал долги всему экипажу. Итан, ты теперь официально на третьем курсе."
+show ethan joy scale=1.14 focusx=0.54 focusy=0.433
+ethan: "Есть одна проблема. Я так и не узнал, как сдаётся сопромат."
+hide all
+bg deck
+"На следующей перемене я прикручиваю колокол обратно. Первый удар даёт Анна. Второй — Игорь. А третий слышит весь архипелаг."
+menu numbered=false title="После гонки"
+choice "Зайти к экипажу"
+ goto epilogue
+choice "Открыть итоговый протокол"
+ goto sc26_Credits
+end
+
+# Специальный грант за смелость
+scene sc25_SpecialGrant
+hide all
+bg deck
+music wind loop
+"СПЕЦИАЛЬНЫЙ ГРАНТ ЗА СМЕЛОСТЬ"
+if rescue == 1
+"Судьи просят показать телеметрию спасательного разворота. Крофт уже отправил её с обоих бортов."
+else
+"Створы у финиша вдруг захлопываются. Мы втроём уводим «Буревестник» на ребро и проскальзываем между ними."
+end
+"Ленту забирает Крофт. Мы пересекаем черту третьими, крыло к крылу с судейским катером. И тут судьи просят повторить наш вираж."
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "Да мы бы рады. Только у меня колени ещё на предыдущем остались."
+show anna scale=1.18 focusx=0.44 focusy=0.414
+anna: "Они посмотрели запись. Три человека на одном управлении. Нам дают специальный грант на модернизацию!"
+hide all
+bg deck
+"Колокол возвращают к ужину. Звонить приходится втроём — верёвку забыли на складе."
+menu numbered=false title="После гонки"
+choice "Зайти к экипажу"
+ goto epilogue
+choice "Открыть итоговый протокол"
+ goto sc26_Credits
+end
+
+# Консервация в резерв
+scene sc25_Conserve
+hide all
+bg deck
+music wind loop
+"КОНСЕРВАЦИЯ В РЕЗЕРВ"
+"За сто метров до финиша двигатель тихо выдыхает. Страховочная платформа подхватывает нас так мягко, что Анна даже не роняет карандаш."
+show igor scale=1.18 focusx=0.5 focusy=0.414
+igor: "Переводят в учебный резерв. Все остаются на курсе. А наш ангар теперь на земле. Знаете, у земли есть свои плюсы."
+show ethan neutral scale=1.38 focusx=0.54 focusy=0.318
+ethan: "И какие?"
+show igor scale=1.1 focusx=0.5 focusy=0.452
+igor: "Под ней нет ещё двух километров воздуха."
+hide all
+bg deck
+"Снимаю с колокола бирку. На обороте пишу «Буревестник II». Это первая страница нашего нового чертежа."
+menu numbered=false title="После гонки"
+choice "Зайти к экипажу"
+ goto epilogue
+choice "Открыть итоговый протокол"
+ goto sc26_Credits
+end
+
+# После финиша
+scene epilogue
+hide all
+bg archive scale=1.2 focusx=0.27 focusy=0.68
+if marks == 1
+"В сумке почтальона нахожу своё письмо. «Уважаемый Итан Росс! Напоминаем о необходимости лично забрать стипендию за май»."
+show ethan joy scale=1.14 focusx=0.54 focusy=0.433
+ethan: "За май! Я с июня питаюсь булками в долг!"
+else
+"Анна разворачивает бумажный самолётик. На внутренней стороне крыла — три наши подписи с заявки. Она сохранила их на случай, если я снова засомневаюсь."
+end
+if rescue == 1
+show val scale=1.1 focusx=0.44 focusy=0.452
+val: "У вас тут свободно? Я принёс булки. И, пока никто не слышит… Анна, прости меня за тот отчёт."
+else
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "Капитан, завтра опять в половине четвёртого?"
+show ethan neutral scale=1.18 focusx=0.54 focusy=0.414
+ethan: "В половине четвёртого дня. С этого семестра мы ещё и спим."
+end
+goto sc26_Credits
+
+# Бортовой журнал
+scene sc26_Credits
+hide all
+bg deck scale=1.48 focusx=0.65 focusy=0.41
+"Тяга · {gliderSpeed}    Доверие · {teamTrust}    Репутация · {reputation}"
+"Небесный семестр  /  КГУ, 2026. Движок Ильи Барило. Спасибо за полёт!"
+music stop
+set gliderSpeed = 50
+set teamTrust = 10
+set reputation = 10
+set doneEngine = 0
+set doneSteering = 0
+set doneAero = 0
+set mask = 0
+set chart = 0
+set radio = 0
+set rescue = 0
+set boost = 0
+set roll = 0
+set chance = 0
+set marks = 0
+menu numbered=false title="Повторить полёт?"
+choice "Новая история"
+ goto sc01_Prologue
+choice "На обложку"
+ goto title
+end
+`;

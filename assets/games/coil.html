@@ -1,0 +1,31 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Магнитные рули</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:linear-gradient(#07182eee,#0b2132df),url(../backgrounds/bg-it-lab.webp) center/cover;color:#fff4db;text-align:center;font:clamp(14px,4vw,20px)/1.4 system-ui}main{padding:5vw;width:100%;max-width:510px}h1{font: bold 1.65em Georgia;margin:.35em 0}small{color:#fac98a;letter-spacing:.18em;font-weight:600}p{margin:.65em 0 1.2em;color:#e3edf5}button{border:1px solid #e3b46b77;color:inherit;background:#092235ce;font:inherit;border-radius:12px;padding:.7em;cursor:pointer;touch-action:manipulation;min-height:42px}button:hover,button:focus-visible{border-color:#ffce86;background:#20405b}.row{display:flex;gap:3%;justify-content:center}#primary{background:#ffcf80;color:#142135;font-weight:700;width:100%;margin-top:.7em}#auto{margin-top:.6em;width:100%}#msg{color:#9ff3df;margin:1em 0 .4em;min-height:1.5em}
+.dial{width:31%;border-radius:50%;aspect-ratio:1;position:relative;background:repeating-conic-gradient(#ecbe7822 0deg 1deg,transparent 1deg 15deg),#102c3d;box-shadow:inset 0 0 0 5px #0f1721,0 0 0 1px #e9c88d}.dial:after{content:'';position:absolute;inset:5% 48% 62%;background:#ffcb77;transform-origin:50% 136.36%;transform:rotate(var(--angle));transition:.17s;border-radius:4px}.dial.ok{box-shadow:0 0 18px #76eed44d;border-color:#76eed4;color:#76eed4}.ok:after{background:#76eed4}
+#road{height:clamp(155px,36svh,400px);display:flex;position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(#132a4180,#0d193180),url(../backgrounds/bg-campus-hall.webp) center /cover}#road button{width:33.333%;height:100%;border-radius:0;border-color:#fff3;background:#06192444;position:relative}#road button.on{background:#69ffdf35;box-shadow:inset 0 0 0 2px #8bf7e0}#road button.on:after{content:'▲';position:absolute;bottom:4%;left:0;width:100%;font-size:2em;color:#baffef;text-shadow:0 0 10px teal}#gate{position:absolute;height:13%;width:30%;top:0;pointer-events:none;border:4px solid #ffd687;border-radius:50%;box-shadow:0 0 12px orange,inset 0 0 10px orange}#gate.hit{border-color:#75fff1}#gate.miss{border-color:#ff7462}
+</style><main><small>ПРАЙМ  /  01</small><h1>Магнитные рули</h1><p>Нажимай на катушки. Поверни все три стрелки вверх, на 0°. Один шаг — 90°.</p><div class="row"><button class="dial" id="d0"></button><button class="dial" id="d1"></button><button class="dial" id="d2"></button></div><div id="msg" role="status">Совпадений 0 / 3</div><button id="primary">Зафиксировать положение</button><button id="auto">Доверить автоматике</button></main>
+<script>
+const el=id=>document.getElementById(id), primary=el('primary'), auto=el('auto'), msg=el('msg');
+let session,finished=false;
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data?.type!=='gameInit'||session)return;
+ session=e.data
+});
+function finish(result){
+ if(finished)return;
+ if(!session){msg.textContent='Запустите испытание из новеллы';return}
+ finished=true;
+ parent.postMessage({type:'gameResult',protocolVersion:2,gameId:session.gameId,sessionId:session.sessionId,result},'*')
+}
+auto.onclick=()=>finish(1+Math.floor(Math.random()*100));
+
+const values=[1,3,2];
+function draw(){
+ values.forEach((v,i)=>{const d=el('d'+i);d.textContent=v*90+'°';d.style.setProperty('--angle',v*90+'deg');d.classList.toggle('ok',v===0);d.onclick=()=>{values[i]=(v+1)%4;draw()}});
+ const count=values.filter(x=>x===0).length;
+ msg.textContent=count===3?'Контур синхронизирован':'Совпадений '+count+' / 3';
+ primary.textContent=count===3?'Подключить рули':'Завершить с ошибкой'
+}
+draw();primary.onclick=()=>finish(values.every(v=>v===0)?101:0)
+
+</script></html>
