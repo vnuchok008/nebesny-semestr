@@ -17,6 +17,7 @@ aboutText="Небесный семестр · 12+[br]Учебная визуал
 deck file=assets/backgrounds/bg-uni-yard-night-wide.webp
 hangar file=assets/backgrounds/bg-it-lab.webp
 race file=assets/backgrounds/bg-campus-hall.webp
+raceFog file=assets/backgrounds/bg-race-fog.webp
 archive file=assets/backgrounds/bg-library-evening-wide.webp
 cover file=assets/backgrounds/cover.webp
 
@@ -60,6 +61,9 @@ chance = 0
 marks = 0
 evidence = 0
 practice = 0
+heatCheck = 0
+fogCheck = 0
+beaconCheck = 0
 
 [scene]
 
@@ -825,6 +829,8 @@ choice "Сбросить обороты и проверить сигнал в э
  set gliderSpeed = gliderSpeed + 2
  set teamTrust = teamTrust + 3
  goto signal
+choice "Попросить Игоря проверить показания тяги"
+ goto heatWarning
 end
 
 # Под облаками
@@ -853,6 +859,108 @@ choice "Подняться к внешним бакенам, не заходя �
  set gliderSpeed = gliderSpeed + 2
  set teamTrust = teamTrust + 3
  goto buoys
+choice "Сверить курс в полосе тумана"
+ goto fogBank
+end
+
+# Дрожащая стрелка
+scene heatWarning
+hide all
+bg race scale=1.2 focusx=0.36 focusy=0.58
+"От толчка штурманский карандаш скатывается под приборы. На шкале тяги стрелка прыгает, будто не может выбрать деление."
+show igor anxious scale=1.14 focusx=0.5 focusy=0.43
+igor: "Красная черта настоящая. А вот стрелка дрожит. Можно проверить резервный датчик, но придётся пройти участок без разгона."
+show ethan neutral scale=1.1 focusx=0.54 focusy=0.45
+ethan: "Мне не нравится лететь быстрее, чем приборы успевают думать."
+menu numbered=false title="Верхняя дуга"
+choice "Снять нагрузку и дождаться ровных показаний"
+ goto heatBleed
+choice "Сравнить показания резервного датчика"
+ goto heatReserve
+end
+
+# Тихий участок
+scene heatBleed
+hide all
+bg race scale=1.14 focusx=0.45 focusy=0.56
+set heatCheck = 1
+set gliderSpeed = gliderSpeed + 2
+set teamTrust = teamTrust + 6
+"Гул становится ниже. Соседний борт проходит вперёд, оставляя за собой длинную белую полосу."
+show igor relieved scale=1.1 focusx=0.5 focusy=0.452
+igor: "Есть ровные показания. Если придётся маневрировать у рифов, я теперь знаю, что успею."
+menu numbered=false title="Вернуть курс"
+choice "Продолжить к семафору"
+ goto junction
+choice "Проверить пропавший позывной"
+ goto signal
+end
+
+# Дублирующая шкала
+scene heatReserve
+hide all
+bg race scale=1.32 focusx=0.62 focusy=0.44
+set heatCheck = 2
+set gliderSpeed = gliderSpeed + 5
+set reputation = reputation + 2
+"Игорь сверяет показания с круглой шкалой под панелью. Резервный прибор показывает норму, но не обещает нам лишней скорости."
+show igor scale=1 focusx=0.5 focusy=0.5
+igor: "Если стрелка снова запляшет, поверим этой. Я пометил её мелом."
+menu numbered=false title="Выбрать следующий ориентир"
+choice "Встретить соперника у развилки"
+ goto junction
+choice "Подняться к внешним бакенам"
+ goto buoys
+end
+
+# Белая стена
+scene fogBank
+hide all
+bg raceFog
+"Облако на секунду закрывает семафор. За стеклом бело, и даже полоска рельса теряется из виду."
+show anna serious scale=1.1 focusx=0.44 focusy=0.45
+anna: "Скорость по приборам есть, ориентир потерян. Можем выслушать сигналы бакенов или подняться до их верхушек."
+show igor anxious scale=1.14 focusx=0.5 focusy=0.43
+igor: "Я бы предпочёл услышать, где мы, раньше, чем это увидим."
+menu numbered=false title="Ориентирование в тумане"
+choice "Остаться на курсе и сравнить сигналы"
+ goto fogEcho
+choice "Набрать высоту до видимых отметок"
+ goto fogMarkers
+end
+
+# Дальний звон
+scene fogEcho
+hide all
+bg raceFog scale=1.2 focusx=0.32 focusy=0.58
+set fogCheck = 1
+set gliderSpeed = gliderSpeed + 1
+set teamTrust = teamTrust + 5
+"Слева раздаётся короткий звон, справа — два. Анна ставит на планшете две точки."
+show anna serious scale=1.18 focusx=0.44 focusy=0.414
+anna: "Мы между бакенами. Теперь направление известно без видимости. Но ещё один звук явно не от них."
+menu numbered=false title="Что слышно в тумане?"
+choice "Разобраться с посторонним сигналом"
+ goto signal
+choice "Выйти к известному семафору"
+ goto junction
+end
+
+# Верхушки столбов
+scene fogMarkers
+hide all
+bg race scale=1.38 focusx=0.61 focusy=0.34
+set fogCheck = 2
+set gliderSpeed = gliderSpeed + 4
+set teamTrust = teamTrust + 2
+"Облако остаётся снизу. Над его кромкой торчат три золотых наконечника, как мачты затопленного города."
+show anna joy scale=1.1 focusx=0.44 focusy=0.452
+anna: "Вижу внешнюю дугу. Если не поддадимся течению, выйдем прямо к ней."
+menu numbered=false title="Маршрут виден"
+choice "Следовать внешней дуге"
+ goto buoys
+choice "Спуститься к семафору"
+ goto junction
 end
 
 # Жёлтый семафор
@@ -993,6 +1101,41 @@ choice "Резко срезать к воротам"
  set gliderSpeed = gliderSpeed + 3
  set teamTrust = teamTrust - 2
  goto sc23_CanyonObstacle
+choice "Проверить бакен, который сорвало с крепления"
+ goto buoyDrift
+end
+
+# Перевёрнутый бакен
+scene buoyDrift
+hide all
+bg race scale=1.42 focusx=0.67 focusy=0.51
+"Один из бакенов качается на тросе. Его стрелка указывает не на коридор, а прямо в облака."
+show anna serious scale=1.14 focusx=0.44 focusy=0.433
+anna: "Если следующий экипаж примет эту стрелку за знак, уйдёт не туда. Можно передать номер диспетчеру или обходить его и не терять окно."
+menu numbered=false title="Сбитый ориентир"
+choice "Отправить координаты и предупредить участников"
+ goto buoyMessage
+choice "Запомнить номер бакена и уйти к почте"
+ set beaconCheck = 2
+ set gliderSpeed = gliderSpeed + 2
+ goto post
+end
+
+# Общий канал
+scene buoyMessage
+hide all
+bg race scale=1.1 focusx=0.5 focusy=0.5
+set beaconCheck = 1
+set reputation = reputation + 5
+set teamTrust = teamTrust + 3
+"В радио щёлкает ответ. Диспетчер вносит поправку в карту, а над коридором вспыхивает предупредительный огонь."
+show igor relieved scale=1.1 focusx=0.5 focusy=0.452
+igor: "Слышал? Второй экипаж уже принял предупреждение. Хоть кто-то не повторит наш крюк."
+menu numbered=false title="Окно ещё открыто"
+choice "Продолжить в почтовый проход"
+ goto post
+choice "Выйти прямо к каньону"
+ goto sc23_CanyonObstacle
 end
 
 # Станция «Маяк»
@@ -1041,6 +1184,21 @@ set reputation = reputation + 1
 end
 show anna serious scale=1.1 focusx=0.44 focusy=0.452
 anna: "Впереди каменные рифы. Золотые створы безопасны. Перестраивайся заранее, можно проскочить четыре из пяти."
+if heatCheck == 1
+"Игорь смотрит на успокоившуюся шкалу и кивает: к виражам готовы."
+elif heatCheck == 2
+"У резервной шкалы видна свежая меловая отметка. Игорь следит за ней."
+end
+if fogCheck == 1
+"Из тумана доносится знакомый звон. Анна отмечает на карте, где пройдёт первая створка."
+elif fogCheck == 2
+"Золотые верхушки бакенов остаются позади. Анна сверяет их с пятью створами."
+end
+if beaconCheck == 1
+"Диспетчер благодарит за сообщение о бакене и повторяет исправленное направление."
+elif beaconCheck == 2
+"Анна вписывает номер перевёрнутого бакена на полях. Передадим судье после финиша."
+end
 set chance = gliderSpeed + teamTrust - 25 + doneSteering * 5
 if chance > 95
 set chance = 95
@@ -1230,6 +1388,9 @@ set chance = 0
 set marks = 0
 set evidence = 0
 set practice = 0
+set heatCheck = 0
+set fogCheck = 0
+set beaconCheck = 0
 menu numbered=false title="Повторить полёт?"
 choice "Новая история"
  goto sc01_Prologue
