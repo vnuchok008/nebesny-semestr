@@ -42,7 +42,7 @@ for(let n=0;n<20000;n++){
   let to=step(scenes[id]);assert(to,id);legs.add(id+' '+to);id=to
  }
 }
-console.log(stats,visited.size,legs.size,orders.size);assert(visited.size==59);assert(orders.size==16);assert.deepStrictEqual(legs,expectedEdges)
+console.log(stats,visited.size,legs.size,orders.size);assert(visited.size==65);assert(orders.size==16);assert.deepStrictEqual(legs,expectedEdges)
 for(let match of STORY_TEXT.matchAll(/(?:file|cover)=(assets\/[^\s]+)/g))assert(fs.existsSync(match[1]))
 for(let game of ['coil','rift'])for(let won of [false,true,'auto']){
  let script=fs.readFileSync('assets/games/'+game+'.html','utf8').split('<script>')[1].split('</script>')[0]
