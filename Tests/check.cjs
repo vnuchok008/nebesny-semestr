@@ -24,7 +24,7 @@ console.log('Narrative:',narrative.length,'direct choices:',direct.length,'minig
 const visited=new Set(),legs=new Set(),stats={},orders=new Set()
 let seed=1234567;const rand=n=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)%n
 for(let n=0;n<20000;n++){
- let v={...story.vars},seq=[],id='title',order=[],finish='',idx=0;
+ let v={...story.vars},seq=[],id=story.meta.start,order=[],finish='',idx=0;
  function step(list){
   for(const a of list){
    if(a.type=='set'){let [k,x]=a.expression.split('=');v[k.trim()]=VNExpression.evaluate(x.trim(),v);assert(Number.isFinite(v[k.trim()]))}
@@ -42,7 +42,7 @@ for(let n=0;n<20000;n++){
   let to=step(scenes[id]);assert(to,id);legs.add(id+' '+to);id=to
  }
 }
-console.log(stats,visited.size,legs.size,orders.size);assert(visited.size==65);assert(orders.size==16);assert.deepStrictEqual(legs,expectedEdges)
+console.log(stats,visited.size,legs.size,orders.size);assert(visited.size==63);assert(orders.size==16);assert.deepStrictEqual(legs,expectedEdges)
 for(let match of STORY_TEXT.matchAll(/(?:file|cover)=(assets\/[^\s]+)/g))assert(fs.existsSync(match[1]))
 for(let game of ['coil','rift'])for(let won of [false,true,'auto']){
  let script=fs.readFileSync('assets/games/'+game+'.html','utf8').split('<script>')[1].split('</script>')[0]

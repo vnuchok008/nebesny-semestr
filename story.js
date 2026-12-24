@@ -2,7 +2,7 @@ window.STORY_TEXT = `
 [meta]
 title="Небесный семестр"
 projectId=sky-semester-kgu-26
-startScene=title
+startScene=sc01_Prologue
 lang=ru
 mode=debug
 autosave=true
@@ -19,7 +19,6 @@ hangar file=assets/backgrounds/bg-it-lab.webp
 race file=assets/backgrounds/bg-campus-hall.webp
 raceFog file=assets/backgrounds/bg-race-fog.webp
 archive file=assets/backgrounds/bg-library-evening-wide.webp
-cover file=assets/backgrounds/cover.webp
 
 [char]
 ethan file=assets/characters/p2.webp name="Итан Росс" color=#FFCF86
@@ -66,31 +65,6 @@ fogCheck = 0
 beaconCheck = 0
 
 [scene]
-
-# Небесный семестр
-scene title
-hide all
-bg cover
-menu numbered=false title="Небесный семестр"
-choice "Начать полёт   →"
- goto sc01_Prologue
-choice "Как играть"
- goto guide
-end
-
-# Памятка капитана
-scene guide
-hide all
-bg archive scale=1.2 focusx=0.27 focusy=0.68
-"Нажимай на текст для продолжения. Перед вылетом можно посетить три стенда в любом порядке. С каждого забираешь одну модификацию."
-"Тяга — твоя скорость. Для победы нужно 90. Даже если отстанешь, 35 доверия хватит для командного гранта."
-"При репутации от 20 соперник поделится частотой. В мини-играх можно передать управление автоматике. Звук и граф доступны сверху."
-menu numbered=false title="Бортовая памятка"
-choice "К первой главе"
- goto sc01_Prologue
-choice "К обложке"
- goto title
-end
 
 # I   Последний звонок
 scene sc01_Prologue
@@ -1503,10 +1477,4 @@ set practice = 0
 set heatCheck = 0
 set fogCheck = 0
 set beaconCheck = 0
-menu numbered=false title="Повторить полёт?"
-choice "Новая история"
- goto sc01_Prologue
-choice "На обложку"
- goto title
-end
 `;
